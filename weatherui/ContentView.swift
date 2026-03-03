@@ -67,7 +67,7 @@ struct HourlyForecastView: View{
         HStack{
             
             Hour(hour: "Now", temperature: 24, icon: "sun.max.fill", iconColor: .yellow)
-            Hour(hour: "2 PM", temperature: 22, icon: "cloud.fill", iconColor: .white)
+            Hour(hour: "2 PM", temperature: 22, icon: "sun.max.fill", iconColor: .yellow)
             Hour(hour: "3 PM", temperature: 20, icon: "cloud.rain.fill",iconColor: .white)
             Hour(hour: "3 PM", temperature: 20, icon: "cloud.rain.fill",iconColor: .white)
             Hour(hour: "3 PM", temperature: 20, icon: "cloud.rain.fill",iconColor: .white)
@@ -78,9 +78,10 @@ struct HourlyForecastView: View{
         
         .background(.blue.opacity(0.2))
         .cornerRadius(15)
-        .padding(.horizontal, 25)
+        .padding(.horizontal, 20)
 
     }
+        
 }
 
 struct Hour: View {
@@ -92,21 +93,25 @@ struct Hour: View {
     var body: some View {
         VStack(spacing: 13) {
             Text(hour)
-                .font(.caption)
+                .font(.system(size:18))
+
+            
 
             Image(systemName: icon)
                 .foregroundColor(iconColor)
+                .font(.system(size:20))
+
 
             Text("\(temperature)°C")
-                .font(.caption)
+                .font(.system(size:18))
+
         }
         
-        .padding(.vertical, 8)
+        .padding(.vertical, 20)
         .frame(width: 55)
         .foregroundStyle(Color(.white))
 
-        
-        
+
     }
     
 }
@@ -122,10 +127,13 @@ struct Day: View {
         HStack(alignment: .top, spacing: 20) {
             Text(Day)
                 .frame(width: 100, alignment: .leading)
+                .font(.system(size: 18)).bold()
+
 
             
             Image(systemName: icon)
                 .foregroundColor(iconColor)
+                .font(.system(size:20))
             
             Text("\(temperatureLow)°C")
                 .frame(width: 50, alignment: .trailing)
@@ -135,20 +143,26 @@ struct Day: View {
                 Capsule()
                     .fill(Color.black.opacity(0.3))
                     .frame(height: 6)
+                    .padding(.top,6)
+
                 
                 Capsule()
                     .fill(Color.blue)
                     .frame(width: max(CGFloat(temperatureHigh - temperatureLow) * 5, 25), height: 6)
+                    .padding(.top,6)
+
+                
             }
-            .frame(width: 40) 
+            .frame(width: 40)
             
             Text("\(temperatureHigh)°C")
                 .frame(width: 40, alignment: .trailing)
+            
         }
         .padding(10)
         .foregroundStyle(Color(.white.opacity(0.95)))
-
-    }
+        
+        }
     }
 
 struct WeeklyForecast: View {
