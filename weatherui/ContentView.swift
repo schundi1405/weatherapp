@@ -159,7 +159,7 @@ struct Day: View {
                 .frame(width: 40, alignment: .trailing)
             
         }
-        .padding(10)
+        .padding(8)
         .foregroundStyle(Color(.white.opacity(0.95)))
         
         }
@@ -195,7 +195,8 @@ struct WeeklyForecast: View {
         
         .background(.blue.opacity(0.2))
         .cornerRadius(15)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 10)
+
         
     }
 
